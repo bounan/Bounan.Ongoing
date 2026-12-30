@@ -40,6 +40,8 @@ jobs:
               - 'packages/**'
               - 'third-party/common'
               - '.gitmodules'
+              - '.github/workflows/deploy-on-push.yaml'
+              - '.github/workflows/shared-prerelease-checks.yml'
               - 'scripts/**'
               - '**/package.json'
               - 'pnpm-lock.yaml'
@@ -54,7 +56,7 @@ jobs:
     needs: changes
     if: ${{ needs.changes.outputs.code == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     services:
       dynamodb-local:
         image: amazon/dynamodb-local:latest@sha256:6ada631ec7aa5fc83446855eb17233e3dad184fec47477e8140c6c569cfe0c86
@@ -78,3 +80,6 @@ jobs:
 
       - name: Perform prerelease checks
         run: pnpm run prerelease
+
+      - name: Validate CDK synthesis
+        run: pnpm run cdk:synth
