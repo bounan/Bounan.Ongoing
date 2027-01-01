@@ -52,8 +52,6 @@ export class OngoingCdkStack extends cfn.Stack {
     );
     this.setSchedule(functions[LambdaHandler.OnSchedule]);
     this.setErrorAlarm(logGroup, config);
-
-    this.out('Config', JSON.stringify(config));
   }
 
   private createTable(): dynamodb.Table {
@@ -157,11 +155,6 @@ export class OngoingCdkStack extends cfn.Stack {
       parameterName: '/bounan/ongoing/runtime-config',
       stringValue: JSON.stringify(value, null, 2),
     });
-  }
-
-  private out(key: string, value: object | string): void {
-    const output = typeof value === 'string' ? value : JSON.stringify(value);
-    new cfn.CfnOutput(this, key, { value: output });
   }
 }
 
